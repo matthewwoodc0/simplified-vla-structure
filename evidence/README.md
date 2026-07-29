@@ -62,10 +62,15 @@ Small tracked evidence records point to the ignored raw artifacts and freeze the
   (efficiency → pick-place → second controller). Documentation-only; no final access.
 - `evidence/state_bc_efficiency_curve_registration.json` preregisters EFF-001 (nested
   demo ladders, 150-fit matrix, development + locked_evaluation splits, endpoints, and
-  future primary command). Status `registered_not_run`: independent review passed on
-  2026-07-15 and the complete development curve is ready, but the primary curve and locked
-  evaluation were **not** executed. Companion compact dry-run matrix:
+  primary command). This file is the pre-result registration record. Independent review
+  passed on 2026-07-15. Companion compact dry-run matrix:
   `evidence/state_bc_efficiency_curve_matrix_dry_run.json`.
+- `evidence/state_bc_efficiency_curve_results.json` is the final EFF-001 result record.
+  The complete development primary curve passed the 150-cell and 3,600-rollout integrity
+  gate. Joint normalized AUC was 0.624306. EE normalized AUC was 0.370139. The paired
+  joint-minus-EE difference was 0.254167 with a crossed-factor 95% interval of
+  [0.148958, 0.353125]. Locked evaluation and protocol-v2 final were not accessed. Raw
+  models and trial logs remain local and are excluded from Git.
 
 The raw selected-policy result is the learned-policy ladder. The guarded result is a
 `shielded_policy=true` diagnostic and must never replace or be blended with raw BC. The

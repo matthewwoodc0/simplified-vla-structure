@@ -227,6 +227,13 @@ def test_valid_synthetic_150_cell_matrix_finalizes(
     assert analysis["integrity"]["cell_count"] == 150
     assert analysis["integrity"]["rollout_count"] == 3600
     assert len(analysis["primary_result"]["paired_unit_auc_values"]) == 15
+    assert all(
+        row["model_artifact_bytes"] >= row["model_bytes"]
+        for row in analysis["costs"]["by_action_space"]
+    )
+    assert {
+        row["failure_category"] for row in analysis["failure_categories"]
+    } == {"event_order_failure", "success"}
     assert (tmp_path / "analysis" / "efficiency_analysis.json").is_file()
     assert (tmp_path / "analysis" / "artifact_index.json").is_file()
     assert len(list((tmp_path / "analysis").glob("*.svg"))) == 6

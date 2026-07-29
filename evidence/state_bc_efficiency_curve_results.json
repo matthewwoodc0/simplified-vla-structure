@@ -1,0 +1,735 @@
+{
+  "access_status": {
+    "efficiency_locked_evaluation_accessed": false,
+    "phase6b_started": false,
+    "protocol_v2_final_accessed": false
+  },
+  "compact_artifact_index": {
+    "bytes": 338327,
+    "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/artifact_index.json",
+    "sha256": "ff0b05c2d29c4241f89b34700978474f24e3dfcb0a82f4e6d8623559154b4715"
+  },
+  "completion_status": "complete",
+  "date": "2026-07-29",
+  "development_evaluation_identity": "c5f6a0cd56c9f03c6614456ee4124a6b8fa5d4bf308f15b6134792fa89223826",
+  "execution_git_commit": "310952bba2b7e13ed3e0bb30565a6d6a63748aab",
+  "execution_source_identity": "d9912a4ce017d00f036cc78e2405b37a91fef6cb6135fbd9786ca820d1c478a6",
+  "final_analysis": {
+    "bytes": 22336,
+    "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/efficiency_analysis.json",
+    "sha256": "d3c73bf38070fc7b4620f2e361e8116b8c145c6bf86e277ce16d43d8643da83b"
+  },
+  "final_narrow_claim": "Under the registered EFF-001 design, joint-delta had higher normalized demonstration-efficiency AUC than EE-tool-delta. This result applies to the tested MuJoCo pickup task, DLS controller integration, and frozen hybrid state-BC family. It does not establish a universal ranking of robot action spaces.",
+  "format": "svla_state_bc_efficiency_curve_results_v1",
+  "important_artifacts": [
+    {
+      "bytes": 173024,
+      "path": "configs/state_bc_efficiency_protocol_v1.json",
+      "sha256": "23c3a6342a55c6f28f309e790faa8b90075b46ea07c15ce1e9a10dc6d73ec066"
+    },
+    {
+      "bytes": 14394,
+      "path": "evidence/state_bc_efficiency_curve_registration.json",
+      "sha256": "f461eab9c21639dd57c73b45bf5ac983875b3267f4257603f5d05968b9c93bcc"
+    },
+    {
+      "bytes": 2151429,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/efficiency_run_summary.json",
+      "sha256": "33fce13d4a9aba672a9caca11d7fb8882d23da8f4fd1fadfa25a31bad2065d35"
+    },
+    {
+      "bytes": 76333,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/efficiency_run_summary.manifest.json",
+      "sha256": "c5d01d1122763bcc0b94d4c2ba6bc3595424e1ed8857b5a0566ba8655802a24d"
+    },
+    {
+      "bytes": 22336,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/efficiency_analysis.json",
+      "sha256": "d3c73bf38070fc7b4620f2e361e8116b8c145c6bf86e277ce16d43d8643da83b"
+    },
+    {
+      "bytes": 905,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/efficiency_integrity_report.json",
+      "sha256": "614b4a1b7c840132b61e6d8ed9cb6b2981b4191c4bfdc1722c8551abcafe17f0"
+    },
+    {
+      "bytes": 4313,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/efficiency_results.md",
+      "sha256": "0bd8f5481453932371cbf9d3038c1f0166dea1c8e7175e971f2d00c80231d978"
+    },
+    {
+      "bytes": 2455,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/efficiency_curve.csv",
+      "sha256": "5ca3df7c2e3b0e31e4fda5598f0843b2d1ad3d9a28fcdfda486e11d3cb14a8f9"
+    },
+    {
+      "bytes": 338327,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/artifact_index.json",
+      "sha256": "ff0b05c2d29c4241f89b34700978474f24e3dfcb0a82f4e6d8623559154b4715"
+    },
+    {
+      "bytes": 3353,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/independent_primary_recompute.json",
+      "sha256": "b22b3787d346ced362498d616890d5173970233f52806244327a21c15a5d4958"
+    },
+    {
+      "bytes": 2972,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/01_success_curve.svg",
+      "sha256": "2d3f41473ffcd3091d53b8f99f0ed4095791740f521726724d8ffebe9318fe28"
+    },
+    {
+      "bytes": 2433,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/02_joint_minus_ee_by_budget.svg",
+      "sha256": "8cdc25b5c0f23890b7d60c1ce635e5e75ce3bcec6a6a7b1f6338bcfc9d0b6f1d"
+    },
+    {
+      "bytes": 2980,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/03_event_order_curve.svg",
+      "sha256": "a4dc5bab5d2ce61dec63dfa7c583bb3de5885662fdbe7d62c2c2425c21ee8a69"
+    },
+    {
+      "bytes": 2987,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/04_physical_sanity_curve.svg",
+      "sha256": "937a158924c9b556bf2e9053e4a56bb38b76f615dee910255ad2c1ad8ca989e6"
+    },
+    {
+      "bytes": 2235,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/05_failure_categories.svg",
+      "sha256": "ab929382f9ece9e01ca82d446356ce1dd91ba157ce79d91dcf188f78b9ca39b7"
+    },
+    {
+      "bytes": 3707,
+      "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/06_ladder_seed_variation.svg",
+      "sha256": "db38190fb6be1d4e4f5c51c2c52e97b533d92b33227c1405adf4b24550569bc5"
+    }
+  ],
+  "independent_recompute": {
+    "all_values_match_finalizer": true,
+    "bytes": 3353,
+    "comparison_tolerance": 1e-15,
+    "maximum_recorded_absolute_difference": 5.551115123125783e-17,
+    "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/independent_primary_recompute.json",
+    "sha256": "b22b3787d346ced362498d616890d5173970233f52806244327a21c15a5d4958"
+  },
+  "input_run_summary": {
+    "bytes": 2151429,
+    "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/efficiency_run_summary.json",
+    "sha256": "33fce13d4a9aba672a9caca11d7fb8882d23da8f4fd1fadfa25a31bad2065d35"
+  },
+  "integrity_gate": {
+    "development_only": true,
+    "issues": [],
+    "non_efficacy_smoke": false,
+    "passed": true,
+    "raw_model_demo_trial_hashes_verified": true,
+    "scope_limit": "This report proves that the analyzed run uses only the development split. It does not prove that no unrelated file was created elsewhere."
+  },
+  "key_secondary_metrics": {
+    "behavior_and_constraint_exposure": [
+      {
+        "action_space": "joint_delta",
+        "cell_count": 75,
+        "early_close_trials": 398,
+        "mean_infeasible_step_rate": 0.20440853374847703,
+        "mean_joint_limit_clipped_step_rate": 0.20440853374847703,
+        "reopen_events": 0
+      },
+      {
+        "action_space": "ee_tool_delta",
+        "cell_count": 75,
+        "early_close_trials": 458,
+        "mean_infeasible_step_rate": 0.10704937407112643,
+        "mean_joint_limit_clipped_step_rate": 0.20674454132640135,
+        "reopen_events": 0
+      }
+    ],
+    "costs": {
+      "by_action_space": [
+        {
+          "action_space": "ee_tool_delta",
+          "cell_count": 75,
+          "model_artifact_bytes": 6186466.8133333335,
+          "model_bytes": 974.0,
+          "peak_process_memory_bytes": 651456020.48,
+          "peak_process_memory_delta_bytes": 0.0,
+          "rollout_wall_time_s": 46.0099666839221,
+          "supervised_timestep_count": 28871.8,
+          "training_wall_time_s": 31.49660480557281
+        },
+        {
+          "action_space": "joint_delta",
+          "cell_count": 75,
+          "model_artifact_bytes": 6207045.306666667,
+          "model_bytes": 968.0,
+          "peak_process_memory_bytes": 651456020.48,
+          "peak_process_memory_delta_bytes": 1425408.0,
+          "rollout_wall_time_s": 28.009259873854074,
+          "supervised_timestep_count": 28871.8,
+          "training_wall_time_s": 31.44093911610699
+        }
+      ],
+      "totals": {
+        "model_artifact_bytes": 929513409.0,
+        "model_bytes": 145650.0,
+        "peak_process_memory_bytes_max": 710180864,
+        "rollout_wall_time_s": 5551.441991833213,
+        "supervised_timestep_count": 4330770.0,
+        "training_wall_time_s": 4720.315794125985
+      }
+    },
+    "failure_categories": [
+      {
+        "ee_tool_delta": {
+          "count": 238,
+          "rate": 0.1322222222222222
+        },
+        "failure_category": "contact_dynamics_failure",
+        "joint_delta": {
+          "count": 147,
+          "rate": 0.08166666666666667
+        }
+      },
+      {
+        "ee_tool_delta": {
+          "count": 845,
+          "rate": 0.46944444444444444
+        },
+        "failure_category": "event_order_failure",
+        "joint_delta": {
+          "count": 549,
+          "rate": 0.305
+        }
+      },
+      {
+        "ee_tool_delta": {
+          "count": 70,
+          "rate": 0.03888888888888889
+        },
+        "failure_category": "grasp_geometry_failure",
+        "joint_delta": {
+          "count": 56,
+          "rate": 0.03111111111111111
+        }
+      },
+      {
+        "ee_tool_delta": {
+          "count": 21,
+          "rate": 0.011666666666666667
+        },
+        "failure_category": "gripper_or_contact_model_failure",
+        "joint_delta": {
+          "count": 6,
+          "rate": 0.0033333333333333335
+        }
+      },
+      {
+        "ee_tool_delta": {
+          "count": 626,
+          "rate": 0.3477777777777778
+        },
+        "failure_category": "success",
+        "joint_delta": {
+          "count": 1042,
+          "rate": 0.5788888888888889
+        }
+      }
+    ],
+    "variation": {
+      "by_ladder": [
+        {
+          "action_space": "ee_tool_delta",
+          "cell_count": 25,
+          "event_order_valid_rate": 0.5,
+          "ladder_id": "L0",
+          "physical_sanity_pass_rate": 0.495,
+          "success_rate": 0.37666666666666665
+        },
+        {
+          "action_space": "joint_delta",
+          "cell_count": 25,
+          "event_order_valid_rate": 0.7083333333333334,
+          "ladder_id": "L0",
+          "physical_sanity_pass_rate": 0.7733333333333333,
+          "success_rate": 0.6516666666666666
+        },
+        {
+          "action_space": "ee_tool_delta",
+          "cell_count": 25,
+          "event_order_valid_rate": 0.5133333333333333,
+          "ladder_id": "L1",
+          "physical_sanity_pass_rate": 0.4433333333333333,
+          "success_rate": 0.355
+        },
+        {
+          "action_space": "joint_delta",
+          "cell_count": 25,
+          "event_order_valid_rate": 0.675,
+          "ladder_id": "L1",
+          "physical_sanity_pass_rate": 0.6583333333333333,
+          "success_rate": 0.5883333333333334
+        },
+        {
+          "action_space": "ee_tool_delta",
+          "cell_count": 25,
+          "event_order_valid_rate": 0.46166666666666667,
+          "ladder_id": "L2",
+          "physical_sanity_pass_rate": 0.43333333333333335,
+          "success_rate": 0.31166666666666665
+        },
+        {
+          "action_space": "joint_delta",
+          "cell_count": 25,
+          "event_order_valid_rate": 0.6083333333333333,
+          "ladder_id": "L2",
+          "physical_sanity_pass_rate": 0.6183333333333333,
+          "success_rate": 0.49666666666666665
+        }
+      ],
+      "by_model_seed": [
+        {
+          "action_space": "ee_tool_delta",
+          "cell_count": 15,
+          "event_order_valid_rate": 0.6277777777777778,
+          "model_seed": 0,
+          "physical_sanity_pass_rate": 0.5972222222222222,
+          "success_rate": 0.47500000000000003
+        },
+        {
+          "action_space": "joint_delta",
+          "cell_count": 15,
+          "event_order_valid_rate": 0.7611111111111111,
+          "model_seed": 0,
+          "physical_sanity_pass_rate": 0.8,
+          "success_rate": 0.7083333333333334
+        },
+        {
+          "action_space": "ee_tool_delta",
+          "cell_count": 15,
+          "event_order_valid_rate": 0.375,
+          "model_seed": 1,
+          "physical_sanity_pass_rate": 0.39444444444444443,
+          "success_rate": 0.26666666666666666
+        },
+        {
+          "action_space": "joint_delta",
+          "cell_count": 15,
+          "event_order_valid_rate": 0.5805555555555556,
+          "model_seed": 1,
+          "physical_sanity_pass_rate": 0.575,
+          "success_rate": 0.49444444444444446
+        },
+        {
+          "action_space": "ee_tool_delta",
+          "cell_count": 15,
+          "event_order_valid_rate": 0.5777777777777778,
+          "model_seed": 2,
+          "physical_sanity_pass_rate": 0.4722222222222222,
+          "success_rate": 0.3527777777777778
+        },
+        {
+          "action_space": "joint_delta",
+          "cell_count": 15,
+          "event_order_valid_rate": 0.5222222222222223,
+          "model_seed": 2,
+          "physical_sanity_pass_rate": 0.6194444444444445,
+          "success_rate": 0.42777777777777776
+        },
+        {
+          "action_space": "ee_tool_delta",
+          "cell_count": 15,
+          "event_order_valid_rate": 0.46111111111111114,
+          "model_seed": 3,
+          "physical_sanity_pass_rate": 0.4361111111111111,
+          "success_rate": 0.3416666666666667
+        },
+        {
+          "action_space": "joint_delta",
+          "cell_count": 15,
+          "event_order_valid_rate": 0.725,
+          "model_seed": 3,
+          "physical_sanity_pass_rate": 0.6777777777777778,
+          "success_rate": 0.5916666666666667
+        },
+        {
+          "action_space": "ee_tool_delta",
+          "cell_count": 15,
+          "event_order_valid_rate": 0.4166666666666667,
+          "model_seed": 4,
+          "physical_sanity_pass_rate": 0.3861111111111111,
+          "success_rate": 0.30277777777777776
+        },
+        {
+          "action_space": "joint_delta",
+          "cell_count": 15,
+          "event_order_valid_rate": 0.7305555555555555,
+          "model_seed": 4,
+          "physical_sanity_pass_rate": 0.7444444444444445,
+          "success_rate": 0.6722222222222223
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "The study uses one simulated pickup task and one robot model.",
+    "The study uses one DLS controller integration and one BC policy family.",
+    "The force gates are simulation sanity checks, not hardware-calibrated limits.",
+    "The study uses three nested demo ladders and five model seeds.",
+    "The nested data subsets are correlated.",
+    "The study does not include learned pick-place, controller replication, vision BC, language, or VLA.",
+    "Locked evaluation and the protocol-v2 final holdout were not accessed."
+  ],
+  "local_artifact_warning": "Raw models and trial logs are excluded from Git and have one local copy. No external backup was created.",
+  "local_raw_artifact_root": "/Users/matthewwoodcock/Developer/Simplified VLA Structure/outputs/state_bc_efficiency_curve_primary",
+  "matrix": {
+    "action_spaces": [
+      "joint_delta",
+      "ee_tool_delta"
+    ],
+    "budgets": [
+      6,
+      12,
+      18,
+      24,
+      30
+    ],
+    "cell_count": 150,
+    "epochs_per_cell": 300,
+    "eval_split": "development",
+    "ladders": [
+      "L0",
+      "L1",
+      "L2"
+    ],
+    "model_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "paired_auc_unit_count": 15,
+    "paired_cell_key_count": 75,
+    "rollout_count": 3600,
+    "trials_per_cell": 24
+  },
+  "per_budget": [
+    {
+      "budget": 6,
+      "ee_tool_delta": {
+        "action_space": "ee_tool_delta",
+        "budget": 6,
+        "cell_count": 15,
+        "event_order_valid_rate": 0.15833333333333333,
+        "infeasible_step_rate": 0.11131892200642504,
+        "joint_limit_clipped_step_rate": 0.36141519735737887,
+        "model_artifact_bytes": 2212741.0,
+        "model_bytes": 974.0,
+        "peak_process_memory_bytes": 633159680.0,
+        "physical_sanity_pass_rate": 0.28888888888888886,
+        "rollout_wall_time_s": 62.10701383880029,
+        "success_rate": 0.06666666666666667,
+        "supervised_timestep_count": 9629.666666666666,
+        "training_wall_time_s": 10.154330858401954
+      },
+      "joint_delta": {
+        "action_space": "joint_delta",
+        "budget": 6,
+        "cell_count": 15,
+        "event_order_valid_rate": 0.15555555555555556,
+        "infeasible_step_rate": 0.4706011080311257,
+        "joint_limit_clipped_step_rate": 0.4706011080311257,
+        "model_artifact_bytes": 2221611.1333333333,
+        "model_bytes": 968.0,
+        "peak_process_memory_bytes": 633159680.0,
+        "physical_sanity_pass_rate": 0.3111111111111111,
+        "rollout_wall_time_s": 43.56756634739965,
+        "success_rate": 0.08611111111111111,
+        "supervised_timestep_count": 9629.666666666666,
+        "training_wall_time_s": 10.148809827802081
+      },
+      "joint_minus_ee_success_rate": 0.01944444444444444
+    },
+    {
+      "budget": 12,
+      "ee_tool_delta": {
+        "action_space": "ee_tool_delta",
+        "budget": 12,
+        "cell_count": 15,
+        "event_order_valid_rate": 0.5666666666666667,
+        "infeasible_step_rate": 0.10138079962297944,
+        "joint_limit_clipped_step_rate": 0.14134409176430027,
+        "model_artifact_bytes": 4217312.266666667,
+        "model_bytes": 974.0,
+        "peak_process_memory_bytes": 633159680.0,
+        "physical_sanity_pass_rate": 0.5138888888888888,
+        "rollout_wall_time_s": 47.36738238887047,
+        "success_rate": 0.40555555555555556,
+        "supervised_timestep_count": 19245.666666666668,
+        "training_wall_time_s": 24.121863538996937
+      },
+      "joint_delta": {
+        "action_space": "joint_delta",
+        "budget": 12,
+        "cell_count": 15,
+        "event_order_valid_rate": 0.7416666666666667,
+        "infeasible_step_rate": 0.14049759177361648,
+        "joint_limit_clipped_step_rate": 0.14049759177361648,
+        "model_artifact_bytes": 4232849.266666667,
+        "model_bytes": 968.0,
+        "peak_process_memory_bytes": 633159680.0,
+        "physical_sanity_pass_rate": 0.6888888888888889,
+        "rollout_wall_time_s": 29.11120369146811,
+        "success_rate": 0.6388888888888888,
+        "supervised_timestep_count": 19245.666666666668,
+        "training_wall_time_s": 23.405725883333556
+      },
+      "joint_minus_ee_success_rate": 0.23333333333333336
+    },
+    {
+      "budget": 18,
+      "ee_tool_delta": {
+        "action_space": "ee_tool_delta",
+        "budget": 18,
+        "cell_count": 15,
+        "event_order_valid_rate": 0.5833333333333334,
+        "infeasible_step_rate": 0.12957077739733175,
+        "joint_limit_clipped_step_rate": 0.17931330158851919,
+        "model_artifact_bytes": 6204922.6,
+        "model_bytes": 974.0,
+        "peak_process_memory_bytes": 633159680.0,
+        "physical_sanity_pass_rate": 0.5111111111111111,
+        "rollout_wall_time_s": 43.42995845006662,
+        "success_rate": 0.4305555555555556,
+        "supervised_timestep_count": 28875.666666666668,
+        "training_wall_time_s": 34.59943589986651
+      },
+      "joint_delta": {
+        "action_space": "joint_delta",
+        "budget": 18,
+        "cell_count": 15,
+        "event_order_valid_rate": 0.7555555555555555,
+        "infeasible_step_rate": 0.16369419308391328,
+        "joint_limit_clipped_step_rate": 0.16369419308391328,
+        "model_artifact_bytes": 6225015.133333334,
+        "model_bytes": 968.0,
+        "peak_process_memory_bytes": 633159680.0,
+        "physical_sanity_pass_rate": 0.7805555555555556,
+        "rollout_wall_time_s": 25.388716271936815,
+        "success_rate": 0.6972222222222222,
+        "supervised_timestep_count": 28875.666666666668,
+        "training_wall_time_s": 33.46160249999763
+      },
+      "joint_minus_ee_success_rate": 0.2666666666666667
+    },
+    {
+      "budget": 24,
+      "ee_tool_delta": {
+        "action_space": "ee_tool_delta",
+        "budget": 24,
+        "cell_count": 15,
+        "event_order_valid_rate": 0.5388888888888889,
+        "infeasible_step_rate": 0.09315680679425432,
+        "joint_limit_clipped_step_rate": 0.178305287863506,
+        "model_artifact_bytes": 8157026.466666667,
+        "model_bytes": 974.0,
+        "peak_process_memory_bytes": 647620198.4,
+        "physical_sanity_pass_rate": 0.4583333333333333,
+        "rollout_wall_time_s": 39.761858441733054,
+        "success_rate": 0.3861111111111111,
+        "supervised_timestep_count": 38496.0,
+        "training_wall_time_s": 39.19683768613225
+      },
+      "joint_delta": {
+        "action_space": "joint_delta",
+        "budget": 24,
+        "cell_count": 15,
+        "event_order_valid_rate": 0.8611111111111112,
+        "infeasible_step_rate": 0.114939212344246,
+        "joint_limit_clipped_step_rate": 0.114939212344246,
+        "model_artifact_bytes": 8183918.066666666,
+        "model_bytes": 968.0,
+        "peak_process_memory_bytes": 647620198.4,
+        "physical_sanity_pass_rate": 0.8416666666666667,
+        "rollout_wall_time_s": 20.332553416800994,
+        "success_rate": 0.7638888888888888,
+        "supervised_timestep_count": 38496.0,
+        "training_wall_time_s": 39.60720487220291
+      },
+      "joint_minus_ee_success_rate": 0.3777777777777777
+    },
+    {
+      "budget": 30,
+      "ee_tool_delta": {
+        "action_space": "ee_tool_delta",
+        "budget": 30,
+        "cell_count": 15,
+        "event_order_valid_rate": 0.6111111111111112,
+        "infeasible_step_rate": 0.09981956453464157,
+        "joint_limit_clipped_step_rate": 0.17334482805830248,
+        "model_artifact_bytes": 10140331.733333332,
+        "model_bytes": 974.0,
+        "peak_process_memory_bytes": 710180864.0,
+        "physical_sanity_pass_rate": 0.5138888888888888,
+        "rollout_wall_time_s": 37.38362030014007,
+        "success_rate": 0.45,
+        "supervised_timestep_count": 48112.0,
+        "training_wall_time_s": 49.410556044466404
+      },
+      "joint_delta": {
+        "action_space": "joint_delta",
+        "budget": 30,
+        "cell_count": 15,
+        "event_order_valid_rate": 0.8055555555555556,
+        "infeasible_step_rate": 0.13231056350948367,
+        "joint_limit_clipped_step_rate": 0.13231056350948367,
+        "model_artifact_bytes": 10171832.933333334,
+        "model_bytes": 968.0,
+        "peak_process_memory_bytes": 710180864.0,
+        "physical_sanity_pass_rate": 0.7944444444444445,
+        "rollout_wall_time_s": 21.646259641664802,
+        "success_rate": 0.7083333333333334,
+        "supervised_timestep_count": 48112.0,
+        "training_wall_time_s": 50.58135249719877
+      },
+      "joint_minus_ee_success_rate": 0.25833333333333336
+    }
+  ],
+  "primary_result": {
+    "confidence_interval_95": [
+      0.14895833333333328,
+      0.353125
+    ],
+    "endpoint": "normalized AUC of success rate against distinct demo count",
+    "mean_ee_normalized_auc": 0.3701388888888889,
+    "mean_joint_minus_ee_auc": 0.25416666666666665,
+    "mean_joint_normalized_auc": 0.6243055555555556,
+    "outcome": "joint_delta_higher",
+    "paired_unit_auc_values": [
+      {
+        "ee_auc": 0.6197916666666666,
+        "joint_auc": 0.7916666666666666,
+        "joint_minus_ee_auc": 0.171875,
+        "ladder_id": "L0",
+        "model_seed": 0
+      },
+      {
+        "ee_auc": 0.3854166666666667,
+        "joint_auc": 0.7083333333333334,
+        "joint_minus_ee_auc": 0.3229166666666667,
+        "ladder_id": "L0",
+        "model_seed": 1
+      },
+      {
+        "ee_auc": 0.3645833333333333,
+        "joint_auc": 0.546875,
+        "joint_minus_ee_auc": 0.18229166666666669,
+        "ladder_id": "L0",
+        "model_seed": 2
+      },
+      {
+        "ee_auc": 0.3645833333333333,
+        "joint_auc": 0.75,
+        "joint_minus_ee_auc": 0.3854166666666667,
+        "ladder_id": "L0",
+        "model_seed": 3
+      },
+      {
+        "ee_auc": 0.3125,
+        "joint_auc": 0.8072916666666666,
+        "joint_minus_ee_auc": 0.49479166666666663,
+        "ladder_id": "L0",
+        "model_seed": 4
+      },
+      {
+        "ee_auc": 0.5,
+        "joint_auc": 0.84375,
+        "joint_minus_ee_auc": 0.34375,
+        "ladder_id": "L1",
+        "model_seed": 0
+      },
+      {
+        "ee_auc": 0.25,
+        "joint_auc": 0.578125,
+        "joint_minus_ee_auc": 0.328125,
+        "ladder_id": "L1",
+        "model_seed": 1
+      },
+      {
+        "ee_auc": 0.4010416666666667,
+        "joint_auc": 0.4479166666666667,
+        "joint_minus_ee_auc": 0.046875,
+        "ladder_id": "L1",
+        "model_seed": 2
+      },
+      {
+        "ee_auc": 0.375,
+        "joint_auc": 0.6041666666666666,
+        "joint_minus_ee_auc": 0.22916666666666663,
+        "ladder_id": "L1",
+        "model_seed": 3
+      },
+      {
+        "ee_auc": 0.3802083333333333,
+        "joint_auc": 0.7083333333333334,
+        "joint_minus_ee_auc": 0.32812500000000006,
+        "ladder_id": "L1",
+        "model_seed": 4
+      },
+      {
+        "ee_auc": 0.3697916666666667,
+        "joint_auc": 0.6510416666666666,
+        "joint_minus_ee_auc": 0.28124999999999994,
+        "ladder_id": "L2",
+        "model_seed": 0
+      },
+      {
+        "ee_auc": 0.21354166666666666,
+        "joint_auc": 0.3177083333333333,
+        "joint_minus_ee_auc": 0.10416666666666666,
+        "ladder_id": "L2",
+        "model_seed": 1
+      },
+      {
+        "ee_auc": 0.3541666666666667,
+        "joint_auc": 0.3958333333333333,
+        "joint_minus_ee_auc": 0.04166666666666663,
+        "ladder_id": "L2",
+        "model_seed": 2
+      },
+      {
+        "ee_auc": 0.328125,
+        "joint_auc": 0.5729166666666666,
+        "joint_minus_ee_auc": 0.24479166666666663,
+        "ladder_id": "L2",
+        "model_seed": 3
+      },
+      {
+        "ee_auc": 0.3333333333333333,
+        "joint_auc": 0.640625,
+        "joint_minus_ee_auc": 0.3072916666666667,
+        "ladder_id": "L2",
+        "model_seed": 4
+      }
+    ],
+    "uncertainty_method": "10,000-replicate crossed-factor paired bootstrap over ladder IDs and model seeds"
+  },
+  "project_status": "PROJECT_COMPLETE",
+  "protocol": {
+    "path": "configs/state_bc_efficiency_protocol_v1.json",
+    "sha256": "23c3a6342a55c6f28f309e790faa8b90075b46ea07c15ce1e9a10dc6d73ec066"
+  },
+  "recipe_hash": "9a7e2da939253479c799230399a8ef723bae50188b40fbb32f70c7d0636ca16e",
+  "report_path": "reports/2026-07-29-eff-001-project-closeout.md",
+  "run_manifest": {
+    "bytes": 76333,
+    "path": "outputs/state_bc_efficiency_curve_primary/primary-curve/efficiency_run_summary.manifest.json",
+    "sha256": "c5d01d1122763bcc0b94d4c2ba6bc3595424e1ed8857b5a0566ba8655802a24d"
+  },
+  "status": "confirmed",
+  "study_id": "EFF-001",
+  "version": 1,
+  "videos": {
+    "produced": false,
+    "reason": "The existing renderer does not support EFF-001 trial identities. Video work was optional and was not allowed to delay closure."
+  }
+}

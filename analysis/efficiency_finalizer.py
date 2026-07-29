@@ -244,6 +244,7 @@ def validate_primary_run(
     seen_trial_paths: set[Path] = set()
     seen_demo_hashes: dict[Path, str] = {}
     model_component_paths: set[Path] = set()
+    model_artifact_bytes_by_cell: dict[str, int] = {}
     trial_rows_by_cell: dict[str, list[dict[str, Any]]] = {}
     for row in cells:
         cell_id = str(row.get("cell_id", "<missing>"))
@@ -311,6 +312,7 @@ def validate_primary_run(
         elif sha256_file(model_path) != row.get("model_sha256"):
             issues.append(f"cell {cell_id} model SHA-256 mismatch")
         else:
+            model_artifact_bytes = model_path.stat().st_size
             try:
                 model_descriptor = json.loads(model_path.read_text(encoding="utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError):
@@ -330,6 +332,9 @@ def validate_primary_run(
                             f"cell {cell_id} model component is missing: "
                             f"{component_path}"
                         )
+                    else:
+                        model_artifact_bytes += component_path.stat().st_size
+            model_artifact_bytes_by_cell[cell_id] = model_artifact_bytes
         if not trials_path.is_file():
             issues.append(f"cell {cell_id} trial file is missing: {trials_path}")
             continue
@@ -511,6 +516,7 @@ def validate_primary_run(
         "run_summary_sha256": sha256_file(run_summary_path),
         "manifest_sha256": sha256_file(manifest_path),
         "model_component_paths": sorted(model_component_paths),
+        "model_artifact_bytes_by_cell": model_artifact_bytes_by_cell,
         "demo_source_paths": sorted(seen_demo_hashes),
     }
     return run_summary, cells, trial_rows_by_cell, context
@@ -548,7 +554,13 @@ def _failure_summary(
     for cell in cells:
         action_space = str(cell["action_space"])
         for row in trial_rows_by_cell[str(cell["cell_id"])]:
-            category = str(row.get("failure_category") or "success")
+            raw_category = row.get("failure_category")
+            category = (
+                "success"
+                if raw_category is None
+                or str(raw_category).strip().lower() in {"", "none", "success"}
+                else str(raw_category)
+            )
             counts[action_space][category] += 1
             totals[action_space] += 1
     categories = sorted(set().union(*(counter.keys() for counter in counts.values())))
@@ -573,7 +585,18 @@ def build_analysis(
     run_summary_path: Path,
 ) -> dict[str, Any]:
     protocol = context["protocol"]
-    units = aggregate_cells_to_paired_units(cells, budgets=protocol.budgets)
+    analysis_cells = [
+        {
+            **row,
+            "model_artifact_bytes": context["model_artifact_bytes_by_cell"][
+                str(row["cell_id"])
+            ],
+        }
+        for row in cells
+    ]
+    units = aggregate_cells_to_paired_units(
+        analysis_cells, budgets=protocol.budgets
+    )
     unit_auc_rows: list[dict[str, Any]] = []
     for unit in units:
         joint_auc, ee_auc, difference = unit_auc_pair(unit)
@@ -594,7 +617,7 @@ def build_analysis(
     )
     paired_differences = success_differences_by_budget(units)
     budget_rows = _mean_by(
-        cells,
+        analysis_cells,
         group_fields=("budget", "action_space"),
         value_fields=(
             "success_rate",
@@ -606,6 +629,7 @@ def build_analysis(
             "training_wall_time_s",
             "rollout_wall_time_s",
             "model_bytes",
+            "model_artifact_bytes",
             "peak_process_memory_bytes",
         ),
     )
@@ -629,7 +653,7 @@ def build_analysis(
 
     variation = {
         "by_ladder": _mean_by(
-            cells,
+            analysis_cells,
             group_fields=("ladder_id", "action_space"),
             value_fields=(
                 "success_rate",
@@ -638,7 +662,7 @@ def build_analysis(
             ),
         ),
         "by_model_seed": _mean_by(
-            cells,
+            analysis_cells,
             group_fields=("model_seed", "action_space"),
             value_fields=(
                 "success_rate",
@@ -648,13 +672,14 @@ def build_analysis(
         ),
     }
     cost_by_action = _mean_by(
-        cells,
+        analysis_cells,
         group_fields=("action_space",),
         value_fields=(
             "supervised_timestep_count",
             "training_wall_time_s",
             "rollout_wall_time_s",
             "model_bytes",
+            "model_artifact_bytes",
             "peak_process_memory_bytes",
             "peak_process_memory_delta_bytes",
         ),
@@ -665,11 +690,14 @@ def build_analysis(
         "training_wall_time_s",
         "rollout_wall_time_s",
         "model_bytes",
+        "model_artifact_bytes",
     ):
-        cost_totals[field] = sum(float(row.get(field) or 0.0) for row in cells)
+        cost_totals[field] = sum(
+            float(row.get(field) or 0.0) for row in analysis_cells
+        )
     memory_values = [
         int(row["peak_process_memory_bytes"])
-        for row in cells
+        for row in analysis_cells
         if row.get("peak_process_memory_bytes") is not None
     ]
     cost_totals["peak_process_memory_bytes_max"] = (
@@ -677,7 +705,11 @@ def build_analysis(
     )
     behavior = []
     for action_space in ACTION_SPACES:
-        rows = [row for row in cells if row["action_space"] == action_space]
+        rows = [
+            row
+            for row in analysis_cells
+            if row["action_space"] == action_space
+        ]
         behavior.append(
             {
                 "action_space": action_space,
@@ -770,7 +802,9 @@ def build_analysis(
         },
         "per_budget": per_budget,
         "variation": variation,
-        "failure_categories": _failure_summary(cells, trial_rows_by_cell),
+        "failure_categories": _failure_summary(
+            analysis_cells, trial_rows_by_cell
+        ),
         "behavior_and_constraint_exposure": behavior,
         "costs": {
             "by_action_space": cost_by_action,
@@ -803,6 +837,7 @@ def _csv_text(analysis: Mapping[str, Any]) -> str:
         "training_wall_time_s",
         "rollout_wall_time_s",
         "model_bytes",
+        "model_artifact_bytes",
         "peak_process_memory_bytes",
     ]
     writer = csv.DictWriter(buffer, fieldnames=fieldnames, lineterminator="\n")
@@ -832,6 +867,9 @@ def _csv_text(analysis: Mapping[str, Any]) -> str:
                     "training_wall_time_s": source["training_wall_time_s"],
                     "rollout_wall_time_s": source["rollout_wall_time_s"],
                     "model_bytes": source["model_bytes"],
+                    "model_artifact_bytes": source[
+                        "model_artifact_bytes"
+                    ],
                     "peak_process_memory_bytes": source[
                         "peak_process_memory_bytes"
                     ],
@@ -1209,8 +1247,8 @@ def _markdown_results(analysis: Mapping[str, Any]) -> str:
             "",
             "## Compute And Data Cost",
             "",
-            "| Action space | Mean supervised timesteps | Mean train time (s) | Mean rollout time (s) | Mean model bytes | Mean peak memory (bytes) |",
-            "|---|---:|---:|---:|---:|---:|",
+            "| Action space | Mean supervised timesteps | Mean train time (s) | Mean rollout time (s) | Mean full model bytes | Descriptor bytes | Mean peak memory (bytes) |",
+            "|---|---:|---:|---:|---:|---:|---:|",
         ]
     )
     for row in analysis["costs"]["by_action_space"]:
@@ -1221,6 +1259,7 @@ def _markdown_results(analysis: Mapping[str, Any]) -> str:
             f"{row['supervised_timestep_count']:.2f} | "
             f"{row['training_wall_time_s']:.6f} | "
             f"{row['rollout_wall_time_s']:.6f} | "
+            f"{row['model_artifact_bytes']:.2f} | "
             f"{row['model_bytes']:.2f} | {memory_text} |"
         )
     lines.append("")
@@ -1340,6 +1379,16 @@ def finalize_primary_run(
         }
         for name, content in sorted(payloads.items())
     ]
+    independent_recompute = output_dir / "independent_primary_recompute.json"
+    if independent_recompute.is_file():
+        output_records.append(
+            {
+                "path": independent_recompute.name,
+                "bytes": independent_recompute.stat().st_size,
+                "sha256": sha256_file(independent_recompute),
+                "role": "independent_verification_output",
+            }
+        )
     raw_records = [
         {
             "path": str(path),

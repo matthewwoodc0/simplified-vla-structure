@@ -224,20 +224,26 @@ needs review. Do not overclaim from passing tests alone.
   remain **not executed**; the complete development primary curve is now ready.
   Evidence: `evidence/state_bc_efficiency_curve_registration.json`.
   Report: `reports/2026-07-14-efficiency-curve-preregistration.md`.
+- **2026-07-29:** **EFF-001 confirmed; project closed** — the complete registered
+  development curve passed the 150-cell and 3,600-rollout integrity gate. Joint normalized
+  AUC was **0.624306**. EE normalized AUC was **0.370139**. The paired joint-minus-EE
+  difference was **0.254167** with a crossed-factor 95% interval of
+  **[0.148958, 0.353125]**. All 15 paired AUC units favored joint. An independent
+  calculation matched the finalizer. Locked evaluation and protocol-v2 final were not
+  accessed. Do not claim that joint actions are universally better. No new experiment is
+  the default next action. Evidence: `evidence/state_bc_efficiency_curve_results.json`.
+  Report: `reports/2026-07-29-eff-001-project-closeout.md`.
 
 ## YOU ARE HERE
 
-**Integration target:** `main` holds the Phase 5 causal synthesis freeze and the reviewed
-EFF-001 preregistration. Create a focused research branch for the primary curve and each
-later experiment; do not run new hypotheses directly on `main`.
+**Integration target:** `main` is the completed project record.
 
-**Current phase:** Phase 5 pickup **rescue program closed** (synthesis freeze). **EFF-001
-efficiency-curve study is `registered_not_run`** — READY_FOR_PRIMARY_CURVE after independent
-review. Phase 6a
-vision infrastructure remains plumbing-only. The learned-policy comparison uses the frozen
-fair hybrid contract. The final holdout remains **closed**, protocol-v2 final remains
-**closed**, efficiency `locked_evaluation` remains **closed**, and Phase 6b is **not
-started**.
+**Current phase:** **PROJECT_COMPLETE.** Phase 5 pickup rescue remains closed. EFF-001 is
+complete and confirmed. The final holdout, protocol-v2 final, and efficiency
+`locked_evaluation` remain closed. Phase 6b was not started.
+
+Do not start another experiment in this repository by default. Learned pick-place,
+controller replication, vision BC, language, and VLA are separate future projects.
 
 Phases 1–5 plus Phase 6a infrastructure are built: MuJoCo SO-101 arm, damped-least-squares
 IK controller, action-space adapters, table/cube pickup task, scripted demonstrations,
@@ -261,8 +267,9 @@ Core modules:
 - `src/svla/pick_place_replay.py`: action replay with grasp-segment boundary from demo metadata.
 - `src/svla/state_bc.py`, `src/svla/demo_recorder.py`: demonstration recording and BC.
 - `src/svla/efficiency/protocol.py`, `scripts/run_state_bc_efficiency_curve.py`,
-  `analysis/efficiency_curve.py`: EFF-001 nested-ladder efficiency matrix, runner, and
-  read-only AUC/CI analysis (primary curve not executed).
+  `analysis/efficiency_curve.py`, `analysis/efficiency_finalizer.py`: EFF-001
+  nested-ladder matrix, runner, read-only AUC/CI analysis, integrity gate, tables, and SVG
+  figures. The primary curve is complete.
 - `src/svla/vision_observations.py`, `src/svla/vision_dataset.py`: fixed-camera RGB
   observation capture, compact NPZ frame datasets, and manifest validation.
 - `scripts/validate_task_robustness.py`: readiness vs broad domain stress tests.
@@ -461,10 +468,11 @@ bash scripts/run_mujoco_gui.sh
 PYTHONPATH=src .venv/bin/python scripts/run_pickup_trials.py
 PYTHONPATH=src .venv/bin/python scripts/validate_task_robustness.py --domain readiness
 PYTHONPATH=src .venv/bin/python scripts/train_state_bc.py --output-dir outputs/state_bc
-# EFF-001 review-safe dry-run (primary curve is ready but intentionally not run here).
-PYTHONPATH=src .venv/bin/python scripts/run_state_bc_efficiency_curve.py --mode dry-run \
-  --output-dir outputs/state_bc_efficiency_curve
-# Do NOT pass --allow-locked-evaluation; locked evaluation remains closed.
+# EFF-001 result finalization from the preserved local primary run.
+PYTHONPATH=src .venv/bin/python scripts/finalize_state_bc_efficiency_curve.py \
+  --run-summary \
+  outputs/state_bc_efficiency_curve_primary/primary-curve/efficiency_run_summary.json
+# Do not start a new run. Do not pass --allow-locked-evaluation.
 ```
 
 For ad hoc Python commands from the repo without installing the package, use:
@@ -501,54 +509,22 @@ for MP4 export.
 - Do not overclaim results from reaching tests. Reaching is only the controller smoke test.
 - Do not jump to VLA/vision training as a workaround for grasp physics failures.
 
-## Next Useful Work
+## Project Closure
 
-**Pickup rescue mainline is closed.** Do not default to more gripper/gain/FSM/match/loss
-tuning. Durable freeze: `evidence/phase5_causal_synthesis.json`.
+**The project is complete.**
 
-### Ordered next research program (state-based, frozen fair contract)
+- EFF-001 primary curve: **complete and confirmed**.
+- Primary result: joint AUC **0.624306**, EE AUC **0.370139**, difference **0.254167**,
+  interval **[0.148958, 0.353125]**.
+- Final holdout: **closed**.
+- Efficiency `locked_evaluation`: **closed**.
+- Phase 6b vision-conditioned BC, language, and VLA: **not started**.
+- Pickup rescue tuning: **closed**.
+- Default next experiment: **none**.
 
-1. **Demonstration efficiency (EFF-001)** — **`registered_not_run`**. Protocol, 150-cell
-   matrix, ladders, development/locked splits, runner, tests, and plumbing smoke are
-   ready, and independent review passed on 2026-07-15. **Next: run the complete development
-   primary curve on a focused branch.** Locked evaluation remains closed. Do not treat
-   smoke outcomes as scientific results.
-2. **Learned pick-place BC** — second manipulation task for **both** action spaces under the
-   same contract (scripted/replay plumbing already exists).
-3. **Controller-integration replication** — Controller A (stateless
-   current-measured-pose-plus-delta DLS; current learned EE rollout) vs Controller B
-   (persistent-target-lag DLS, same underlying DLS solver). Not an independent IK
-   algorithm. Require identical task specs, observation schema, evaluation trials, and
-   gates; controller-specific executable demos/labels with exact joint/EE demo parity
-   within each controller; do **not** require byte-identical realized demos across
-   controllers.
+Do not rerun EFF-001, access a locked split, reopen rescue tuning, or start Phase 6b as a
+routine follow-up. Learned pick-place, controller replication, vision BC, or VLA work
+requires a separate future project with its own scope and registration.
 
-### Frozen fair contract (do not silently change)
-
-- Action spaces: `joint_delta`, `ee_tool_delta`
-- Policy: hybrid NN gripper + MLP arm, A1 compositor
-- Loss: `global_gripper`; NN match: historical; temporal: `legacy_progress_phase`
-- Labels: `policy_labels`; gain 1.0; hidden 128×128; 300 epochs; batch 1024; lr 0.001;
-  weight decay 1e-5; seeds 0–4
-- Strict event-order and physical-sanity gates unchanged
-- Does **not** authorize final access, Phase 6b, or deployment claims
-
-### Still closed / blocked / optional only
-
-- Final holdout: **closed**
-- Efficiency `locked_evaluation`: **closed** (requires separate authorization and `--allow-locked-evaluation`)
-- EFF-001 primary 150-fit curve: **ready after review, not run**
-- Phase 6b vision-conditioned BC / language / VLA: **blocked / not started**
-- H-EE-024/SP3 impulse train and H-EE-017 history: **optional mechanism backlog only**
-- Do not re-run H-EE-003/007/010/011/012/013/015/002/022/023 or H-JNT-001 as defaults
-- Do not rescale raw labels, lower EE gain further, add a cap rescue, or retune the FSM
-
-### Phase 6a vision infrastructure (plumbing only)
-
-- Keep fixed camera observations and scripted RGB datasets in the readiness domain only.
-- Do not store large RGB arrays in JSON demo rows; keep NPZ frames plus manifests.
-- Do not start vision-conditioned policy training as a residual workaround.
-
-When evaluating policies, keep observations, demonstrations, task initialization, and
-success metrics identical across action spaces. Otherwise the result will not answer the
-research question.
+The frozen fair contract remains part of the experiment record. Do not change it and
+describe the result as EFF-001.

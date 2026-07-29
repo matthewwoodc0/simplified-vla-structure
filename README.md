@@ -33,9 +33,16 @@ space is more honest.
 
 ## Current Status
 
-This repo has a working controller/task/data/evaluation stack, a state-BC research
-program, and Phase 6a vision dataset plumbing. The current learned-policy gate remains
-blocked; see [`RESULTS.md`](RESULTS.md) for the concise evidence table.
+This repository is a completed research prototype. It has a working controller, task,
+data, and evaluation stack. It also has state-based behavioral cloning and Phase 6a vision
+dataset plumbing. EFF-001 completed the registered development comparison.
+
+The EFF-001 result favored joint actions in this design. Joint normalized AUC was
+**0.624306**. EE normalized AUC was **0.370139**. The paired difference was **0.254167**
+with a crossed-factor 95% interval of **[0.148958, 0.353125]**. This result applies to one
+task, controller, policy family, and simulator. It does not prove that joint actions are
+universally better. See [`RESULTS.md`](RESULTS.md) and the
+[`EFF-001 closeout report`](reports/2026-07-29-eff-001-project-closeout.md).
 
 - `assets/simple_arm.xml` defines a small six-joint MuJoCo arm with a gripper placeholder.
 - `src/svla/controller.py` implements damped-least-squares Cartesian IK with target clipping.
@@ -54,6 +61,8 @@ blocked; see [`RESULTS.md`](RESULTS.md) for the concise evidence table.
 - `src/svla/experiments/config.py` and `experiments/configs/` provide versioned,
   dry-run-first experiment launches.
 - `analysis/` contains offline result analysis that cannot alter rollout behavior.
+- `analysis/efficiency_finalizer.py` validates and finalizes the complete EFF-001 primary
+  curve. It produces integrity records, tables, and SVG figures.
 - `scripts/run_reach_demo.py` runs a headless reaching demo.
 - `scripts/render_reach_demo.py` exports a MuJoCo MP4 so the environment is visible.
 - `scripts/train_reach_policy.py` trains a tiny numpy-only reach policy and renders it.
@@ -86,9 +95,9 @@ blocked; see [`RESULTS.md`](RESULTS.md) for the concise evidence table.
   task API, demo label alignment, executable policy-label replay, controller quality,
   and BC model loading.
 
-This now includes an initial tabletop pickup benchmark and Phase 6a fixed-camera RGB
-dataset infrastructure. It is still controller-first: there is no trained vision policy,
-no VLA logic, no language, and no PyTorch in the pickup path.
+This includes a tabletop pickup benchmark, the completed EFF-001 development comparison,
+and Phase 6a fixed-camera RGB dataset infrastructure. There is no trained vision policy,
+VLA logic, language-conditioned policy, or PyTorch dependency in the pickup path.
 
 ## Repository Organization
 
@@ -234,17 +243,17 @@ There are several different things you can run or open. They are not the same fe
 
 ## What Is Actually Being Built
 
-The end project is an experiment platform for comparing robot action spaces:
+The completed project is an experiment platform for comparing robot action spaces:
 
 - joint-space policy output,
 - end-effector controller-level policy output,
-- later, hybrid or subgoal-level policy output.
+- a hybrid gripper and arm policy used by EFF-001.
 
 The current code is only the bottom of that stack:
 
 ```text
-current code = MuJoCo arm + deterministic controller + pickup task + demos + state BC audit
-future code  = vision observations + multiple behaviors + language-conditioned VLA inputs
+completed code = MuJoCo arm + controller + pickup task + demos + state BC + EFF-001
+unbuilt scope  = vision policy + multiple learned behaviors + language-conditioned VLA
 ```
 
 If the controller layer is wrong, every later ML result is meaningless. That is why the
@@ -349,9 +358,9 @@ Phase 4 - Dataset generation
 
 Phase 5 - State-based behavioral cloning
   Goal: answer the action-space question without vision/language noise.
-  Status: implemented. The scripted simulator/task gate is closed; the learned-policy
-  comparison remains blocked. Phase 6a vision infrastructure is implemented, but
-  vision-conditioned BC, language, and VLA work remain blocked/not started.
+  Status: complete. The rescue program is closed. EFF-001 completed the registered
+  development comparison. Phase 6a vision infrastructure is plumbing only. Vision policy,
+  language, and VLA work were not started.
   Current output:
     - `src/svla/state_bc.py`, `scripts/train_state_bc.py`,
     - executable `policy_labels` in pickup and pick-place demos,
@@ -390,11 +399,21 @@ Phase 5 - State-based behavioral cloning
     - H-EE-022 match-relative retrieval and H-EE-023 arm-only MLP were rejected.
     - the post-H-EE-014 residual program leaves missing-lift/impulse and early-close as the
       main EE targets; this does not authorize Phase 6b.
+  Registered demonstration-efficiency result:
+    - 150 cells and 3,600 development rollouts passed the final integrity gate,
+    - joint normalized AUC: 0.624306,
+    - EE normalized AUC: 0.370139,
+    - paired joint-minus-EE difference: 0.254167,
+    - crossed-factor 95% interval: [0.148958, 0.353125],
+    - all 15 paired AUC units favored joint,
+    - locked evaluation and protocol-v2 final were not accessed.
   What this proves:
     - scripted execution and policy-label replay work in the declared simulator envelope,
     - neither raw learned policy is viable for the primary comparison,
     - event order, physical sanity, controller-constraint exposure, and seed instability all
-      remain material; timing is not established as the sole cause.
+      remain material; timing is not established as the sole cause,
+    - under the registered EFF-001 design, joint actions had higher development
+      demonstration efficiency than EE tool actions.
   What this does not prove:
     - that EE actions are easier to learn than joint actions,
     - that parity survives vision or longer pick-place horizons,
@@ -417,8 +436,8 @@ Phase 5 - State-based behavioral cloning
 Phase 6 - Vision infrastructure and later policy
   Goal: add fixed-camera observations without changing the controller/action contract, then
   separately decide whether a vision policy is justified.
-  Status: Phase 6a infrastructure implemented; Phase 6b vision-conditioned BC and VLA are
-  not started and remain blocked by the learned-policy comparison.
+  Status: Phase 6a infrastructure implemented. Phase 6b vision-conditioned BC and VLA were
+  not started. They are outside the completed project.
   Current Phase 6a output:
     - opt-in fixed-camera RGB rendering on the pickup task,
     - named camera config with resolution, uint8 dtype, metadata, and deterministic MuJoCo
@@ -431,7 +450,7 @@ Phase 6 - Vision infrastructure and later policy
     - validation for frame count alignment, RGB shape/dtype, camera names, manifest schema,
       per-step label alignment, task gates, and non-vision demo loader compatibility,
     - MP4 preview rendering from stored frames.
-  Needed before Phase 6b:
+  Requirements for a separate future Phase 6b project:
     - freeze the policy architecture, temporal/gripper contract, train/final starts, seeds,
       and success metrics from Phase 5,
     - treat any pre-close contact or more than 1 mm of pre-close object displacement as a
@@ -443,7 +462,8 @@ Phase 6 - Vision infrastructure and later policy
     - vision policy reproduces the state-based trend or exposes why it changes.
 
 Phase 7 - Language-conditioned VLA
-  Goal: make it a real VLA instead of a generic policy.
+  Status: not started. This is outside the completed project.
+  Goal for a separate future project: make it a VLA instead of a generic policy.
   Needed work:
     - add multiple tasks or object-conditioned instructions,
     - add language tokens,
@@ -462,10 +482,10 @@ Phase 8 - Unity / Isaac branches, if justified
     - not the first local path on this Mac.
 ```
 
-Phase 6a vision infrastructure is now present as recording, validation, and preview plumbing.
-The immediate research priority is still to make the registered state-policy comparison
-stable before vision-conditioned training. See `AGENTS.md` for the full end-of-Phase-5
-ladder, evidence paths, and pick-place notes.
+Phase 6a vision infrastructure is present as recording, validation, and preview plumbing.
+The repository has no default next experiment. New pick-place, controller replication,
+vision policy, language, or VLA work needs a separate project scope. See `AGENTS.md` for
+the project closure rules and evidence paths.
 
 ## Local Setup
 

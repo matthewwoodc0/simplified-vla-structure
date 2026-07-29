@@ -238,31 +238,25 @@ Also: EE success **high_staged 39/60** vs **vertical 23/60** — approach bias, 
 
 ---
 
-## Next comparative program (mainline after 2026-07-14 synthesis)
+## Project closure after EFF-001
 
-Ordered program under the frozen fair contract above:
+The planned comparative program in this repository is complete. EFF-001 supplied the final
+registered result. No new experiment is the default next action.
 
-1. **Demonstration efficiency** — preregistered nested/stratified demo-count curve, both spaces, common seeds. **Status: `registered_not_run`, independently reviewed and ready for the complete development curve (EFF-001).**
-2. **Learned pick-place BC** — both action spaces; scripted/replay plumbing already exists.
-3. **Controller-integration replication** — Controller A (stateless
-   current-measured-pose-plus-delta DLS; current learned EE rollout) vs Controller B
-   (persistent-target-lag DLS, same underlying DLS solver). Not an independent IK
-   algorithm. Require identical task specs, observation schema, evaluation trials, and
-   gates; controller-specific executable demos/labels with exact joint/EE demo parity
-   within each controller; do **not** require byte-identical realized demos across
-   controllers.
+Learned pick-place BC, controller-integration replication, vision BC, and VLA work are
+separate future projects. They are not open tasks in this repository.
 
-Do **not** treat residual rescue knobs as the default queue. Synthesis:
+Do not reopen residual rescue knobs. Synthesis:
 `evidence/phase5_causal_synthesis.json`.
 
 ---
 
-## EFF-001 — Demonstration-efficiency curve (registered, not run)
+## EFF-001 — Demonstration-efficiency curve (confirmed)
 
 | Field | Value |
 |-------|--------|
 | **ID** | EFF-001 |
-| **Status** | `registered_not_run` |
+| **Status** | `confirmed` |
 | **Claim** | Under the frozen hybrid A1 fair contract, joint-delta and ee_tool_delta differ in sample efficiency as measured by normalized AUC of success rate versus distinct demo count (budgets 6/12/18/24/30), with crossed-factor paired bootstrap uncertainty over ladders and model seeds. |
 | **Why** | Phase-5 synthesis closed rescue tuning and ordered demonstration efficiency as the first comparative program step. |
 | **Design freeze** | `configs/state_bc_efficiency_protocol_v1.json` + `evidence/state_bc_efficiency_curve_registration.json` |
@@ -271,11 +265,12 @@ Do **not** treat residual rescue knobs as the default queue. Synthesis:
 | **Eval** | New efficiency protocol splits `development` and `locked_evaluation` (not v2 validation/final aliases). Locked requires `--allow-locked-evaluation`. |
 | **Primary endpoint** | Normalized AUC success vs demo count; paired joint−EE AUC difference |
 | **Uncertainty** | Crossed-factor paired bootstrap: resample ladders and model seeds independently; cells sharing either factor are not independent |
-| **Cell count** | 150 planned (5×3×5×2) |
-| **Executed so far** | Dry-run matrix + plumbing smoke only (`non_efficacy_smoke=true`). **No primary curve. No locked evaluation.** |
+| **Cell count** | 150 complete (5×3×5×2); 3,600 development rollouts |
+| **Execution** | Complete development primary curve. Locked evaluation and protocol-v2 final were not accessed. |
 | **Review** | Passed 2026-07-15 after mode-isolation, resume-provenance, exposure-rate, and crossed-bootstrap corrections |
-| **Test** | Next: complete `--mode primary-curve` on development split; locked only with separate authorization |
-| **Result** | *Not run — ready for the complete development primary curve.* |
+| **Integrity** | Passed: exact matrix, 24 trials per cell, paired demo/evaluation identity, frozen protocol/recipe/source identity, and raw file hashes |
+| **Result** | Joint AUC 0.624306; EE AUC 0.370139; joint-minus-EE 0.254167; crossed-factor 95% interval [0.148958, 0.353125]. All 15 paired AUC units favored joint. |
+| **Evidence** | `evidence/state_bc_efficiency_curve_results.json`; `reports/2026-07-29-eff-001-project-closeout.md` |
 
 Registration command (dry-run default):
 
@@ -284,7 +279,7 @@ PYTHONPATH=src .venv/bin/python scripts/run_state_bc_efficiency_curve.py --mode 
   --output-dir outputs/state_bc_efficiency_curve
 ```
 
-Primary command (review passed; run on a focused research branch):
+Executed primary command:
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/run_state_bc_efficiency_curve.py --mode primary-curve \
@@ -294,17 +289,11 @@ PYTHONPATH=src .venv/bin/python scripts/run_state_bc_efficiency_curve.py --mode 
 
 ---
 
-## Improvement ideas backlog (tiered, post-synthesis)
+## Historical improvement backlog
 
-### Mainline next program (do these)
+This backlog is closed for this project. Items below require a separate future project.
 
-| Rank | ID | Idea | Retrain? | Notes |
-|-----:|----|------|----------|-------|
-| 1 | EFF-001 | Nested stratified demo-count curve | Yes | **`registered_not_run`** — independent review passed; complete development primary curve is next |
-| 2 | pick-place BC | Learned pick-place, both spaces | Yes | Comparative replication, not joint-only residual detour |
-| 3 | controller-2 | Controller-integration replication (A: stateless measured-pose+delta DLS; B: persistent-target-lag DLS, same solver) | Yes | Same task/obs/trials/gates; controller-specific demos; joint/EE parity within controller; not byte-identical demos across controllers |
-
-### Optional mechanism backlog (not default)
+### Optional mechanism ideas
 
 | ID / SP | Idea | Status | When, if ever |
 |---------|------|--------|---------------|
@@ -369,29 +358,25 @@ worst 15**. If EE “catch-up” means match **current best joint**, the bar is 
 | Physical sanity | 103/120 | 68/120 |
 | Worst seed | ≥15/24 | 9/24 |
 
-Final holdout remains **closed** until one EE configuration is selected on validation
-because it improves **aggregate** success **and** worst-seed success (and preferably phys),
-under an explicitly named frontier bar.
+Final holdout remains **closed**. Efficiency `locked_evaluation` remains **closed**. Neither
+split is required for the completed project claim.
 
 ---
 
-## Hypothesis priority (suggested order) — post 2026-07-14 synthesis
+## Hypothesis priority — project closed
 
 **Pickup rescue mainline closed.** Best fair validation EE remains hybrid A1 **62/120**
 (joint **97/120**). Raw final remains joint **51**/EE **28**. H-EE-002/007/015/022/023
 rejected; H-EE-024 diagnosed optional backlog only.
 
-1. **Demonstration efficiency** — preregister nested/stratified demo counts under frozen fair contract.
-2. **Learned pick-place BC** — both action spaces under the same contract.
-3. **Controller-integration replication** — Controller A (stateless measured-pose+delta DLS) vs B (persistent-target-lag DLS, same solver); controller-specific demos; joint/EE parity within controller; identical task/obs/trials/gates.
-4. **Optional only:** H-EE-024/SP3 impulse train if registered; H-EE-017 history only with non-Markov arm argument.
-5. **SP5 final** — still closed; EE 62/worst 9/phys 68 short of legacy_84 and stretched frontier.
-6. **SP7** Phase 6b blocked; Phase 7 language/VLA is not the next step.
-7. **Crossed off mainline:** H-EE-015 oracle FSM, H-EE-002 lower gain, H-EE-007 raw labels,
-   H-EE-022 match-set, H-EE-023 A2 arm-only, H-EE-016/018/019, pure gripper MSE, distance
-   guards, gain/cap rescue, FSM retune.
-8. **Keep frozen:** hybrid A1 + `global_gripper` + historical match + `policy_labels` +
-   gain 1.0 + H-EE-008/021 foundations (`evidence/phase5_causal_synthesis.json`).
+1. **EFF-001 confirmed:** joint AUC 0.624306, EE AUC 0.370139, difference 0.254167,
+   interval [0.148958, 0.353125].
+2. **No default next experiment:** the repository is frozen as a completed research
+   prototype.
+3. **Separate future projects only:** learned pick-place, controller replication, vision
+   BC, or VLA work.
+4. **Keep closed:** final holdout, efficiency locked evaluation, residual rescue tuning,
+   and Phase 6b.
 
 ---
 
@@ -426,6 +411,7 @@ rejected; H-EE-024 diagnosed optional backlog only.
 | 2026-07-14 | H-EE-015 | Frozen hybrid A1 EE arm + fixed oracle gripper FSM (privileged grasp-target thresholds), protocol-v2 validation, 5 seeds × 24, no train | **`negative_arm_ceiling`** — success 62→**47**/120, EO 79→77, phys 68→**56**, worst 9→**5**, missing_lift 30→**42**, early_close 11→0 and reopen 0 by construction, never-transitioned 0, impulse almost-wins 15→24, paired +5/−20 net −15. Not learned-policy performance; final closed | `outputs/h_ee_015_fsm_upper_bound/h_ee_015_summary.json`, `h_ee_015_paired_comparison.json`, `h_ee_015_experiment_manifest.json`, `reports/2026-07-14-h-ee-015-fsm-upper-bound.md` |
 | 2026-07-14 | Phase 5 synthesis | Documentation-only causal freeze of pickup rescue chapter; no train/re-eval/final/Phase 6b | **`SYNTHESIS_FROZEN`** — rescue_program_status closed; fair contract = hybrid A1 + global_gripper + historical match + policy_labels + gain 1.0; next program = efficiency → pick-place → controller-integration replication; H-EE-024/017 optional backlog only | `evidence/phase5_causal_synthesis.json`, `reports/2026-07-14-phase5-causal-synthesis.md` |
 | 2026-07-14/15 | EFF-001 | Efficiency-curve infrastructure + preregistration; independent review fixed mode isolation, resume identity, exposure-rate math, and crossed-factor uncertainty | **`registered_not_run`** — READY_FOR_PRIMARY_CURVE; primary curve and locked evaluation **not** executed | `evidence/state_bc_efficiency_curve_registration.json`, `configs/state_bc_efficiency_protocol_v1.json`, `reports/2026-07-14-efficiency-curve-preregistration.md` |
+| 2026-07-29 | EFF-001 | Complete registered development primary curve: 5 budgets × 3 ladders × 5 seeds × 2 action spaces; 150 cells; 3,600 rollouts | **Confirmed** — joint AUC 0.624306 vs EE 0.370139; joint-minus-EE 0.254167; crossed-factor 95% interval [0.148958, 0.353125]. Integrity passed. Independent calculation matched. Locked evaluation and protocol-v2 final not accessed. Project closed. | `evidence/state_bc_efficiency_curve_results.json`, `outputs/state_bc_efficiency_curve_primary/primary-curve/analysis/`, `reports/2026-07-29-eff-001-project-closeout.md` |
 
 *(Add a row when you run a hypothesis test — do not infer from loss curves alone.)*
 

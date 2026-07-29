@@ -16,6 +16,7 @@ The detailed hypotheses and in-flight reasoning remain in `researchnotes.md`.
 
 Primary tracked records:
 
+- `evidence/state_bc_efficiency_curve_results.json` — EFF-001 final tracked result
 - `evidence/phase5_v2_model_selection.json`
 - `evidence/phase5_v2_final_results.json`
 - `evidence/phase5_causal_synthesis.json` — durable rescue-chapter freeze (2026-07-14)
@@ -24,6 +25,12 @@ Primary tracked records:
 
 ## Confirmed or Useful Results
 
+- EFF-001: the complete registered development curve passed all integrity gates. Joint
+  normalized AUC was **0.624306**. EE normalized AUC was **0.370139**. The paired
+  joint-minus-EE difference was **0.254167** with a crossed-factor 95% interval of
+  **[0.148958, 0.353125]**. All 15 paired AUC units favored joint. An independent
+  calculation matched the finalizer. This is a narrow within-design result, not a
+  universal action-space verdict.
 - H-EE-008: gripper-weighted MSE improved validation from joint 53→84 and EE 31→50.
 - H-EE-021: the EE gain came mainly from global gripper 5× weighting (31→49), not the
   transition-only 10× intervention (31→38). Joint performed best with the combined profile.
@@ -76,7 +83,7 @@ and `reports/2026-07-14-phase5-causal-synthesis.md`.
 | Final holdout | Still closed |
 | Phase 6b | Still not started |
 
-**Frozen fair contract (next comparative work):** hybrid NN gripper + MLP arm A1,
+**Frozen fair contract used by EFF-001:** hybrid NN gripper + MLP arm A1,
 `global_gripper`, historical NN match, `legacy_progress_phase`, `policy_labels`,
 hidden 128×128, 300 epochs, batch 1024, lr 0.001, weight decay 1e-5, action gain 1.0,
 seeds 0–4, strict event-order and physical-sanity gates unchanged.
@@ -91,20 +98,18 @@ seeds 0–4, strict event-order and physical-sanity gates unchanged.
 | discrete/tokenized actions | untested | untested | untested | untested | untested |
 | chunked/latent actions | untested | untested | untested | untested | untested |
 
-The highest-value open cells are **not** “train a VLA” and **not** more pickup
-gripper/gain rescue. Ordered next program under the frozen fair contract:
+## Project Closure
 
-1. **Demonstration efficiency** — preregistered nested/stratified demo-count curve, both spaces.
-2. **Learned pick-place BC** — second manipulation task for both action spaces (scripted/replay
-   already exist); not a joint-only detour framed as residual rescue.
-3. **Controller-integration replication** — Controller A (stateless
-   current-measured-pose-plus-delta DLS; current learned EE rollout) vs Controller B
-   (persistent-target-lag DLS, same underlying DLS solver). Not an independent IK
-   algorithm. Require identical task specs, observation schema, evaluation trials, and
-   gates; controller-specific executable demos/labels with exact joint/EE demo parity
-   within each controller; do **not** require byte-identical realized demos across
-   controllers.
+**Status: PROJECT_COMPLETE.**
 
-Optional mechanism backlog only: H-EE-024/SP3 impulse path if registered; H-EE-017 history
-only with a careful non-Markov arm argument. Phase 6b remains blocked. Best fair validation
-EE remains hybrid A1 **62/120** (joint **97/120**); raw final remains joint **51**/EE **28**.
+EFF-001 is complete. The final holdout, efficiency locked evaluation, and protocol-v2 final
+remain closed. Phase 6b was not started. There is no default next experiment in this
+repository.
+
+Learned pick-place, controller replication, vision policy, language, and VLA work are
+separate future projects. They need new scopes and registrations. Do not reopen pickup
+rescue work or run another EFF-001 cell as routine follow-up.
+
+The best fair validation result remains EE **62/120** and joint **97/120**. The raw final
+remains joint **51/120** and EE **28/120**. These results are different evidence layers
+from the EFF-001 development efficiency curve.
