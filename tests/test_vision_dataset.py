@@ -1,7 +1,9 @@
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from svla.experiment_manifest import sha256_file
 from svla.pickup_task import default_trial_specs
@@ -15,13 +17,29 @@ from svla.vision_dataset import (
 from svla.vision_observations import FixedCameraConfig
 
 
-def test_record_pickup_vision_dataset_manifest_and_frame_alignment(tmp_path):
+@pytest.fixture(scope="module")
+def generated_vision_dataset(tmp_path_factory):
+    dataset_dir = tmp_path_factory.mktemp("generated_vision_dataset")
     spec = default_trial_specs(repeats=1)[0]
-    manifest = record_pickup_vision_dataset(
+    record_pickup_vision_dataset(
         [spec],
-        tmp_path,
+        dataset_dir,
         camera_configs=(FixedCameraConfig(name="overview", width=64, height=48),),
     )
+    return dataset_dir
+
+
+@pytest.fixture
+def vision_dataset_dir(tmp_path, generated_vision_dataset):
+    shutil.copytree(generated_vision_dataset, tmp_path, dirs_exist_ok=True)
+    return tmp_path
+
+
+def test_record_pickup_vision_dataset_manifest_and_frame_alignment(
+    generated_vision_dataset,
+):
+    tmp_path = generated_vision_dataset
+    manifest = json.loads((tmp_path / "vision_manifest.json").read_text())
 
     assert manifest["format"] == VISION_DATASET_FORMAT
     assert manifest["action_space_neutral"] is True
@@ -51,15 +69,8 @@ def test_record_pickup_vision_dataset_manifest_and_frame_alignment(tmp_path):
     assert episode["summary"]["success"]
 
 
-def test_validate_pickup_vision_dataset_accepts_generated_dataset(tmp_path):
-    spec = default_trial_specs(repeats=1)[0]
-    record_pickup_vision_dataset(
-        [spec],
-        tmp_path,
-        camera_configs=(FixedCameraConfig(name="overview", width=64, height=48),),
-    )
-
-    summary = validate_pickup_vision_dataset(tmp_path)
+def test_validate_pickup_vision_dataset_accepts_generated_dataset(vision_dataset_dir):
+    summary = validate_pickup_vision_dataset(vision_dataset_dir)
 
     assert summary["valid"]
     assert summary["issues"] == []
@@ -67,16 +78,9 @@ def test_validate_pickup_vision_dataset_accepts_generated_dataset(tmp_path):
     assert summary["total_frames"] > 0
 
 
-def test_vision_dataset_keeps_non_vision_demo_loader_compatible(tmp_path):
-    spec = default_trial_specs(repeats=1)[0]
-    record_pickup_vision_dataset(
-        [spec],
-        tmp_path,
-        camera_configs=(FixedCameraConfig(name="overview", width=64, height=48),),
-    )
-
-    manifest = json.loads((tmp_path / "vision_manifest.json").read_text())
-    demo_path = tmp_path / Path(manifest["episodes"][0]["demo_path"]).name
+def test_vision_dataset_keeps_non_vision_demo_loader_compatible(vision_dataset_dir):
+    manifest = json.loads((vision_dataset_dir / "vision_manifest.json").read_text())
+    demo_path = vision_dataset_dir / Path(manifest["episodes"][0]["demo_path"]).name
     dataset = load_demo_dataset([demo_path], action_space="joint_delta", stride=20)
 
     assert dataset.demo_count == 1
@@ -84,62 +88,44 @@ def test_vision_dataset_keeps_non_vision_demo_loader_compatible(tmp_path):
     assert dataset.features.shape[0] == dataset.actions.shape[0]
 
 
-def test_validate_pickup_vision_dataset_reports_corrupt_frame_shape(tmp_path):
-    spec = default_trial_specs(repeats=1)[0]
-    record_pickup_vision_dataset(
-        [spec],
-        tmp_path,
-        camera_configs=(FixedCameraConfig(name="overview", width=64, height=48),),
-    )
-    manifest = json.loads((tmp_path / "vision_manifest.json").read_text())
+def test_validate_pickup_vision_dataset_reports_corrupt_frame_shape(vision_dataset_dir):
+    manifest = json.loads((vision_dataset_dir / "vision_manifest.json").read_text())
     frame_record = manifest["episodes"][0]["cameras"]["overview"]
     np.savez_compressed(
-        tmp_path / Path(frame_record["path"]).name,
+        vision_dataset_dir / Path(frame_record["path"]).name,
         rgb=np.zeros((1, 48, 64, 3), dtype=np.uint8),
     )
 
-    summary = validate_pickup_vision_dataset(tmp_path)
+    summary = validate_pickup_vision_dataset(vision_dataset_dir)
 
     assert not summary["valid"]
     assert any("shape mismatch" in issue for issue in summary["issues"])
 
 
-def test_validate_pickup_vision_dataset_reports_frame_hash_mismatch(tmp_path):
-    spec = default_trial_specs(repeats=1)[0]
-    record_pickup_vision_dataset(
-        [spec],
-        tmp_path,
-        camera_configs=(FixedCameraConfig(name="overview", width=64, height=48),),
-    )
-    manifest = json.loads((tmp_path / "vision_manifest.json").read_text())
+def test_validate_pickup_vision_dataset_reports_frame_hash_mismatch(vision_dataset_dir):
+    manifest = json.loads((vision_dataset_dir / "vision_manifest.json").read_text())
     frame_record = manifest["episodes"][0]["cameras"]["overview"]
-    frame_path = tmp_path / Path(frame_record["path"]).name
+    frame_path = vision_dataset_dir / Path(frame_record["path"]).name
     with np.load(frame_path) as payload:
         frames = payload[frame_record["array"]].copy()
     frames[0, 0, 0, 0] = (int(frames[0, 0, 0, 0]) + 1) % 256
     np.savez_compressed(frame_path, rgb=frames)
 
-    summary = validate_pickup_vision_dataset(tmp_path)
+    summary = validate_pickup_vision_dataset(vision_dataset_dir)
 
     assert not summary["valid"]
     assert any("output file" in issue and "sha256 mismatch" in issue for issue in summary["issues"])
     assert any("camera overview sha256 mismatch" in issue for issue in summary["issues"])
 
 
-def test_validate_pickup_vision_dataset_reports_demo_hash_mismatch(tmp_path):
-    spec = default_trial_specs(repeats=1)[0]
-    record_pickup_vision_dataset(
-        [spec],
-        tmp_path,
-        camera_configs=(FixedCameraConfig(name="overview", width=64, height=48),),
-    )
-    manifest = json.loads((tmp_path / "vision_manifest.json").read_text())
-    demo_path = tmp_path / Path(manifest["episodes"][0]["demo_path"]).name
+def test_validate_pickup_vision_dataset_reports_demo_hash_mismatch(vision_dataset_dir):
+    manifest = json.loads((vision_dataset_dir / "vision_manifest.json").read_text())
+    demo_path = vision_dataset_dir / Path(manifest["episodes"][0]["demo_path"]).name
     demo = json.loads(demo_path.read_text())
     demo["metadata"]["tampered_for_test"] = True
     demo_path.write_text(json.dumps(demo, indent=2, sort_keys=True) + "\n")
 
-    summary = validate_pickup_vision_dataset(tmp_path)
+    summary = validate_pickup_vision_dataset(vision_dataset_dir)
 
     assert not summary["valid"]
     assert any("output file" in issue and "sha256 mismatch" in issue for issue in summary["issues"])
