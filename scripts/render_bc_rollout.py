@@ -24,6 +24,7 @@ from svla.state_bc import TaskContext, load_policy, observation_to_features
 
 from train_state_bc import evaluation_specs
 from svla.evaluation_protocol import load_evaluation_protocol
+from svla.efficiency.protocol import load_efficiency_protocol
 
 
 def _overlay(frame: np.ndarray, lines: list[str]) -> None:
@@ -97,6 +98,8 @@ def _glyph(char: str) -> list[str]:
 def _trial_specs(eval_mode: str) -> dict:
     if eval_mode == "default":
         specs = default_trial_specs(repeats=1)
+    elif eval_mode == "efficiency":
+        specs = load_efficiency_protocol().split_specs("development")
     elif eval_mode == "validation":
         specs = load_evaluation_protocol().specs("validation", repeats=1)
     else:
@@ -277,11 +280,20 @@ def main() -> None:
     parser.add_argument("--trial-id", type=int, default=1)
     parser.add_argument(
         "--eval-mode",
-        choices=("default", "final", "audit", "test", "heldout", "validation"),
+        choices=(
+            "default",
+            "final",
+            "audit",
+            "test",
+            "heldout",
+            "validation",
+            "efficiency",
+        ),
         default="default",
         help=(
             "Trial grid for --trial-id (BC physics audit uses final, ids 4001+; "
-            "protocol-v2 validation uses validation, ids 6001+)."
+            "protocol-v2 validation uses validation, ids 6001+; EFF-001 "
+            "development uses efficiency, ids 9001+)."
         ),
     )
     parser.add_argument(

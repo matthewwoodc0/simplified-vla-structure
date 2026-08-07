@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.0.0 - 2026-08-07 - Public Research Release
+
+### Recruiter-first presentation
+
+- Renamed the public project to **SO-101 Action-Space Benchmark** while keeping the
+  existing repository URL and historical `svla` Python package name.
+- Rewrote the README opening as a research abstract with the tested question, motivation,
+  registered design, primary result, and explicit limits before installation details.
+- Added the EFF-001 success curve, one matched joint-success versus EE-failure GIF, the
+  full MP4 rollouts, and a compact system diagram.
+
+### Public reproduction and evidence
+
+- Added `make verify-result`. It validates a tracked compact evidence bundle, recomputes
+  all 150 cell outcomes from 3,600 rollout records, reruns the crossed-factor bootstrap,
+  and rebuilds the tables and six SVG figures.
+- Added `make smoke`. It trains two tiny non-efficacy policies and runs three closed-loop
+  trials for each action space.
+- Added a 946-file raw archive inventory and SHA-256 record. The archive is packaged for
+  external publication without changing or rerunning EFF-001.
+- Added headless GitHub Actions for result verification and the complete test suite.
+
+### Release metadata
+
+- Added the MIT code license, CC BY 4.0 evidence notice, third-party attribution,
+  `CITATION.cff`, and 1.0.0 package metadata.
+
 ## 2026-07-09 - Research Codebase Audit
 
 ### Safe fixes

@@ -599,7 +599,8 @@ def run(args: argparse.Namespace, *, command: list[str] | None = None) -> dict:
     if args.mode == "smoke":
         non_efficacy_smoke = True
         # Plumbing-only: one budget, one ladder, one seed, both action spaces allowed
-        # but default to both for parity check; epochs <= 2; eval-limit=1; development.
+        # but default to both for parity check; epochs <= 2; eval-limit <= 3;
+        # development. These trials are a wiring check, not efficacy evidence.
         if args.budgets is not None and len(args.budgets) != 1:
             raise ValueError("smoke mode accepts exactly one budget")
         if args.ladders is not None and len(args.ladders) != 1:
@@ -618,9 +619,9 @@ def run(args: argparse.Namespace, *, command: list[str] | None = None) -> dict:
         if epochs > 2:
             raise ValueError("smoke mode allows at most 2 epochs")
         if eval_limit is None:
-            eval_limit = 1
-        if eval_limit > 1:
-            raise ValueError("smoke mode allows eval-limit at most 1")
+            eval_limit = 3
+        if eval_limit > 3:
+            raise ValueError("smoke mode allows eval-limit at most 3")
         selected = filter_cells(
             cells,
             budgets=[smoke_budget],

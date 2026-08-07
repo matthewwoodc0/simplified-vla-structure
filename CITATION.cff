@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or its evidence, cite this software record."
+title: "SO-101 Action-Space Benchmark"
+type: software
+authors:
+  - family-names: Woodcock
+    given-names: Matthew
+repository-code: "https://github.com/matthewwoodc0/simplified-vla-structure"
+url: "https://github.com/matthewwoodc0/simplified-vla-structure"
+version: 1.0.0
+date-released: 2026-08-07
+abstract: >-
+  A registered MuJoCo study of demonstration efficiency for joint-delta and
+  controller-mediated end-effector tool-delta action representations on an
+  SO-101 pickup task. The result applies only to the tested design.
+keywords:
+  - robotics
+  - MuJoCo
+  - imitation learning
+  - behavioral cloning
+  - action representation
+  - SO-101
+license: MIT

@@ -1,0 +1,10 @@
+SO-101 Action-Space Benchmark
+Copyright 2026 Matthew Woodcock
+
+This repository includes a MuJoCo model and mesh assets derived from the
+Standard Open Arm-100 model by The Robot Studio. Those files are under
+assets/trs_so_arm100/ and use the Apache License 2.0. See
+assets/trs_so_arm100/LICENSE and assets/trs_so_arm100/README.md.
+
+The compact EFF-001 evidence under evidence/public/ uses the Creative
+Commons Attribution 4.0 International license (CC BY 4.0).

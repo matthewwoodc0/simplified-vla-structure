@@ -1,0 +1,13 @@
+{
+  "artifact": "eff-001-records.json.gz",
+  "bytes": 64717,
+  "cell_count": 150,
+  "format": "so101_eff_001_public_evidence_manifest_v1",
+  "license": "CC-BY-4.0",
+  "rollout_count": 3600,
+  "sha256": "9fe863d28348614c563417f54f4f82097e286823cf1a4148760e0204b8e8131c",
+  "source_run_manifest_sha256": "c5d01d1122763bcc0b94d4c2ba6bc3595424e1ed8857b5a0566ba8655802a24d",
+  "source_run_summary_sha256": "33fce13d4a9aba672a9caca11d7fb8882d23da8f4fd1fadfa25a31bad2065d35",
+  "study_id": "EFF-001",
+  "uncompressed_bytes": 3518403
+}
