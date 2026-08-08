@@ -3,9 +3,9 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "simplified-vla-structure"
-version = "0.1.0"
-description = "Controller-first simulation scaffold for small VLA action-space experiments."
+name = "so101-action-space-benchmark"
+version = "1.0.0"
+description = "Registered MuJoCo benchmark of joint and controller-mediated action representations."
 requires-python = ">=3.12"
 dependencies = [
   "mujoco>=3.10",

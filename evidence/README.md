@@ -1,8 +1,12 @@
 # Experiment Evidence and Manifests
 
-Large experiment artifacts live under `outputs/`, which is gitignored. Each major
-experiment script now writes a small sidecar manifest next to its primary output so
-ignored artifacts remain auditable without checking models, videos, or JSONL into git.
+Large working artifacts live under `outputs/`, which is gitignored. The final EFF-001
+result also has a compact tracked public bundle under `evidence/public/` and a complete
+raw archive inventory under `evidence/raw/`.
+
+Run `make verify-result` to validate 150 cells and 3,600 compact rollout outcomes,
+recompute the registered AUC and crossed-factor interval, and rebuild the result tables
+and figures. This path does not train a policy or access a locked split.
 
 ## Sidecar naming
 
@@ -70,7 +74,9 @@ Small tracked evidence records point to the ignored raw artifacts and freeze the
   gate. Joint normalized AUC was 0.624306. EE normalized AUC was 0.370139. The paired
   joint-minus-EE difference was 0.254167 with a crossed-factor 95% interval of
   [0.148958, 0.353125]. Locked evaluation and protocol-v2 final were not accessed. Raw
-  models and trial logs remain local and are excluded from Git.
+  The compact rollout record is tracked in `evidence/public/eff-001-records.json.gz`.
+  The full 946-file raw record is indexed in `evidence/raw/manifest.json` and packaged
+  for an external durable archive.
 
 The raw selected-policy result is the learned-policy ladder. The guarded result is a
 `shielded_policy=true` diagnostic and must never replace or be blended with raw BC. The

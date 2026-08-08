@@ -16,6 +16,9 @@ The detailed hypotheses and in-flight reasoning remain in `researchnotes.md`.
 
 Primary tracked records:
 
+- `evidence/public/eff-001-records.json.gz` — compact 150-cell and 3,600-rollout record;
+  run `make verify-result` to recompute the result
+- `evidence/raw/manifest.json` — complete raw artifact inventory and archive SHA-256
 - `evidence/state_bc_efficiency_curve_results.json` — EFF-001 final tracked result
 - `evidence/phase5_v2_model_selection.json`
 - `evidence/phase5_v2_final_results.json`
