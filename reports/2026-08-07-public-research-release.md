@@ -18,8 +18,9 @@ The repository also includes two fast reproduction paths. `make verify-result` v
 the published 3,600 rollout outcomes and rebuilds the results. `make smoke` trains two tiny
 policies and runs six closed-loop trials. Neither command reruns the complete experiment.
 
-The complete raw run is packaged for external publication. The external upload and GitHub
-release still require an authenticated account session.
+The complete raw run is public on Zenodo at DOI `10.5281/zenodo.21854125`. PR #1 was
+merged after the headless result verifier and complete Linux test suite passed. The final
+repository record is ready for the `v1.0.0` tag and GitHub release.
 
 ## What To Review
 
@@ -168,8 +169,10 @@ tar -tzf /private/tmp/so101-action-space-benchmark-eff001-raw-v1.tar.gz
 - File count: 946.
 - SHA-256:
   `24e6b1e7e28ba6bfa97d8bed11668d3730bc9655a1bdc04607e1c8a587f735f1`.
-- What this proves: the local raw artifact set is packaged and hash-indexed.
-- What this does not prove: the archive is not durable until the upload completes.
+- Zenodo record: [10.5281/zenodo.21854125](https://doi.org/10.5281/zenodo.21854125).
+- Zenodo upload MD5: `ba9d90e8481f501dcb77bf73a5a861ab`.
+- What this proves: the raw artifact set is public, durable, versioned, and hash-indexed.
+- What this does not prove: publication does not re-execute training or simulation.
 
 ### Syntax and link checks
 
@@ -224,26 +227,22 @@ PYTHONPATH=src .venv/bin/python scripts/render_bc_rollout.py \
 
 ## Risks And Limitations
 
-- Risk or limitation: the external raw upload is not complete.
-  Why it matters: the raw archive still has one local copy until an authenticated archive
-  provider accepts it.
-- Risk or limitation: GitHub CI has not run on the new workflow.
-  Why it matters: local macOS success does not prove the Linux EGL setup is correct.
+- Risk or limitation: the Zenodo record stores one compressed archive.
+  Why it matters: users must download the archive to inspect individual raw files.
 - Risk or limitation: the GIF compares one matched trial.
   Why it matters: it illustrates a real outcome, but the 3,600-rollout aggregate is the
   scientific evidence.
 - Risk or limitation: compact evidence omits policy weights and full telemetry.
   Why it matters: `make verify-result` reproduces the analysis, not training or physics.
-- Risk or limitation: repository topics, description, tag, and release require remote
-  authentication.
-  Why it matters: the local files alone do not update the GitHub landing page metadata.
+- Risk or limitation: the Zenodo DOI identifies the raw evidence dataset, not the software.
+  Why it matters: cite `CITATION.cff` for the software and the DOI for the raw evidence.
 
 ## Action Items
 
-- [ ] Commit and push the focused release branch.
-- [ ] Confirm the headless GitHub Actions run.
+- [x] Merge the focused release branch through PR #1.
+- [x] Confirm the headless GitHub Actions run.
 - [ ] Update the repository description and topics.
-- [ ] Upload the raw archive to Zenodo or Hugging Face and add the durable URL or DOI to
+- [x] Upload the raw archive to Zenodo and add the durable URL and DOI to
   `evidence/raw/manifest.json`.
 - [ ] Create the `v1.0.0` tag and GitHub release.
 - [ ] Review the final public GitHub page at normal laptop width.
@@ -274,8 +273,9 @@ PYTHONPATH=src .venv/bin/python scripts/render_bc_rollout.py \
 
 ## Current Verdict
 
-**Partial: local release ready, external publication blocked by authentication.**
+**Ready for the final GitHub v1.0.0 publication.**
 
-The code, compact evidence, media, archive package, documentation, and local validation are
-ready. The repository is not fully public-release complete until the branch is pushed, CI
-passes, the raw archive has a durable URL, and the GitHub tag and release exist.
+The code, compact evidence, media, documentation, Linux CI, and durable raw archive are
+ready. The research result and locked-split boundaries did not change. The remaining
+release actions are the GitHub tag, release entry, repository metadata, and landing-page
+review.
