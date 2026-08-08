@@ -3,6 +3,7 @@
 [![Headless verification](https://github.com/matthewwoodc0/simplified-vla-structure/actions/workflows/ci.yml/badge.svg)](https://github.com/matthewwoodc0/simplified-vla-structure/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Evidence: CC BY 4.0](https://img.shields.io/badge/evidence-CC%20BY%204.0-lightgrey.svg)](evidence/LICENSE.md)
+[![Raw evidence DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21854125.svg)](https://doi.org/10.5281/zenodo.21854125)
 
 A registered MuJoCo study of how robot action representation affects
 demonstration efficiency in behavioral cloning.
@@ -148,14 +149,17 @@ needs a new study ID and registration.
 |---|---|---|
 | Compact rollout records | [`evidence/public/`](evidence/public/) | Fast public result verification |
 | Frozen result record | [`evidence/state_bc_efficiency_curve_results.json`](evidence/state_bc_efficiency_curve_results.json) | Headline values, scope, and provenance |
-| Raw archive inventory | [`evidence/raw/manifest.json`](evidence/raw/manifest.json) | Hashes for all 946 raw files and the archive |
+| Raw archive | [Zenodo DOI 10.5281/zenodo.21854125](https://doi.org/10.5281/zenodo.21854125) | Durable copy of all 946 raw files |
+| Raw archive inventory | [`evidence/raw/manifest.json`](evidence/raw/manifest.json) | File hashes, archive hash, and Zenodo identity |
 | Experiment report | [`reports/2026-07-29-eff-001-project-closeout.md`](reports/2026-07-29-eff-001-project-closeout.md) | Full audit trail and limitations |
 | Detailed findings | [`RESULTS.md`](RESULTS.md) | Earlier evidence ladder and failure analysis |
 
 The raw EFF-001 archive contains 946 files, 1.30 GB uncompressed and 947 MB compressed.
 Its SHA-256 is
 `24e6b1e7e28ba6bfa97d8bed11668d3730bc9655a1bdc04607e1c8a587f735f1`.
-The durable archive URL will be added to the raw manifest when the upload is complete.
+The public archive is preserved on Zenodo as
+[version 1.0.0](https://doi.org/10.5281/zenodo.21854125). Zenodo reports MD5
+`ba9d90e8481f501dcb77bf73a5a861ab` for the uploaded file.
 
 ## What Is In The Repository
 

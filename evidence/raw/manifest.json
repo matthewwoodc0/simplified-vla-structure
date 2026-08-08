@@ -7,10 +7,10 @@
   },
   "content_inventory_sha256": "45aae93b3f6bd8839c4e16bb77cbe038347e37efebea0e7caab40aa26837f038",
   "external_archive": {
-    "doi": null,
-    "provider": null,
-    "status": "pending_upload",
-    "url": null
+    "doi": "10.5281/zenodo.21854125",
+    "provider": "Zenodo",
+    "status": "published",
+    "url": "https://zenodo.org/records/21854125"
   },
   "file_count": 946,
   "files": [

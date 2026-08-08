@@ -18,8 +18,8 @@
   and rebuilds the tables and six SVG figures.
 - Added `make smoke`. It trains two tiny non-efficacy policies and runs three closed-loop
   trials for each action space.
-- Added a 946-file raw archive inventory and SHA-256 record. The archive is packaged for
-  external publication without changing or rerunning EFF-001.
+- Added a 946-file raw archive inventory and SHA-256 record. The archive is published on
+  Zenodo at DOI `10.5281/zenodo.21854125` without changing or rerunning EFF-001.
 - Added headless GitHub Actions for result verification and the complete test suite.
 
 ### Release metadata
